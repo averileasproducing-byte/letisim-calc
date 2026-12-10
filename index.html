@@ -379,7 +379,7 @@ ru:{
   empty1:'Здесь появится расчёт',empty2:'Впишите охват блогера и цель по продажам слева — цену можно не указывать. Карточка соберётся сама.',
   offer:'Предложение',
   eyebrow:function(nm){return (nm?nm+', вот сколько':'Вот сколько')+' вы можете заработать с одной интеграции';},
-  heroSub:'с продаж по промокоду, без учёта подарка',
+  heroSub:function(g){return g?'с продаж по промокоду, без учёта подарка':'с продаж по промокоду';},
   badgeUp:function(m){return 'в '+timesStr(m)+' больше разовой оплаты';},
   badgeFlat:function(p){return p+'% от разовой оплаты';},
   giftChip:function(m){return '+ eSIM в подарок на '+m;},
@@ -479,7 +479,7 @@ en:{
   empty1:'Your calculation will appear here',empty2:'Enter the creator’s reach and the sales goal on the left — the rate is optional. The card builds itself.',
   offer:'Offer',
   eyebrow:function(nm){return (nm?nm+', here’s what':'Here’s what')+' you can earn from one integration';},
-  heroSub:'from promo code sales, not counting the gift',
+  heroSub:function(g){return g?'from promo code sales, not counting the gift':'from promo code sales';},
   badgeUp:function(m){return timesStr(m)+' your flat fee';},
   badgeFlat:function(p){return p+'% of your flat fee';},
   giftChip:function(m){return '+ gift eSIM worth '+m;},
@@ -647,7 +647,8 @@ function compute(){
 /* ---------- card ---------- */
 function renderCard(c){
   var el=$('#card'),nm=S.name.trim(),B=T('brand');
-  if(!c.ok){    el.innerHTML='<div class="empty"><h2>'+T('empty1')+'</h2><p>'+T('empty2')+'</p></div>';
+  if(!c.ok){
+    el.innerHTML='<div class="empty"><h2>'+T('empty1')+'</h2><p>'+T('empty2')+'</p></div>';
     return;
   }
   var sc=c.sc,gain=sc.rev-c.price;
@@ -663,7 +664,7 @@ function renderCard(c){
   h+='<div class="pass-top"><span>'+esc(B)+(nm?' × '+esc(nm):'')+'</span><span>'+T('offer')+'</span></div>';
   h+='<p class="eyebrow">'+T('eyebrow')(nm?esc(nm):'')+'</p>';
   h+='<div class="hero-num" id="heroNum" data-v="'+Math.round(sc.rev)+'">'+money(sc.rev)+'</div>';
-  h+='<p class="hero-sub">'+T('heroSub')+'</p>';
+  h+='<p class="hero-sub">'+T('heroSub')(M().gift>0)+'</p>';
   h+='<div class="hero-tags">'+(sc.mult!=null?(up?'<span class="badge">'+T('badgeUp')(sc.mult)+'</span>':'<span class="badge flat">'+T('badgeFlat')(Math.round(sc.mult*100))+'</span>'):'')+(M().gift>0?'<span class="chip-gift">'+T('giftChip')(money(M().gift))+'</span>':'')+'</div>';
   h+='<div class="pass-fields"><div class="pf"><small>'+T('pfFormat')+'</small><b>'+esc(c.fmt.id==='custom'?T('fmtCustomShort'):fmtLabel(c.fmt))+'</b></div>';
   h+='<div class="pf"><small>'+T('pfViews')+'</small><b>'+nfmt(c.reach)+'</b></div>';
@@ -796,7 +797,8 @@ function buildChips(){
     b.innerHTML='<b></b><span></span>';
     b.addEventListener('click',function(){S.fmt=f.id;syncAll();update();});
     box.appendChild(b);
-  });}
+  });
+}
 function bindFields(){
   FIELDS.forEach(function(f){
     var el=document.getElementById(f.id);
