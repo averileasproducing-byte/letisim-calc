@@ -348,7 +348,7 @@ ru:{
   how:'<b>Как пользоваться.</b> 1. Впиши прайс блогера и его средний охват. 2. Проверь карточку справа. 3. Нажми «Сохранить картинкой» или «Скопировать текст» и отправь блогеру. В полях сейчас пример: блогер 99. Замени его цифрами своего блогера.',
   s1:'1. Блогер и его прайс',lblName:'Имя блогера (необязательно)',phName:'Например, Александра',
   lblFormat:'Формат, который считаем',
-  lblPrice:function(f,s){return 'Цена блогера за «'+f+'», '+s;},
+  lblPrice:function(f,s){return 'Цена блогера за «'+f+'», '+s+' (необязательно)';},
   phPrice:function(){return 'Например, '+nfmt(30000);},
   s2:'2. Охваты блогера',
   lblReels:'Средний охват одного Reels',phReach:function(){return 'Например, '+nfmt(37500);},
@@ -371,12 +371,12 @@ ru:{
   partGen:{reels:'Reels',stories:'сторис',post:'поста',custom:'публикации'},
   and:' и ',
   /* manager hints */
-  hNoPriceT:'Нет цены',hNoPrice:'Впиши цену блогера за выбранный формат из его прайса.',
+  hNoPriceT:'Цена не указана',hNoPrice:'Карточка покажет доход с промокода без сравнения с разовой оплатой.',
   hNoReachT:'Нет охвата',hNoReach:'Впиши средний охват блогера, без него расчёт не построить.',
   hMissT:'Не хватает данных',hMiss:function(list){return 'Нет охвата '+list+'. Спроси у блогера средний охват за 30 дней.';},
-  hNoGoalT:'Нет цели',hNoGoal:'Впиши цель: сколько покупок на 1 000 просмотров.',
+  hNoGoalT:'Нет цели',hNoGoal:'Впиши цель: сколько покупок на 1 000 просмотров.',
   /* card */
-  empty1:'Здесь появится расчёт',empty2:'Впишите цену блогера, его охват и цель по продажам слева. Карточка соберётся сама.',
+  empty1:'Здесь появится расчёт',empty2:'Впишите охват блогера и цель по продажам слева — цену можно не указывать. Карточка соберётся сама.',
   offer:'Предложение',
   eyebrow:function(nm){return (nm?nm+', вот сколько':'Вот сколько')+' вы можете заработать с одной интеграции';},
   heroSub:'с продаж по промокоду, без учёта подарка',
@@ -405,7 +405,7 @@ ru:{
   closeB:'Придумаем идею, которая зайдёт именно вашей аудитории',
   closeS:function(every,chk){return 'Расчёт сделан при конверсии 1 из '+nfmt(every)+' зрителей и среднем чеке '+chk+'. Итог зависит от идеи и вашей аудитории, поэтому готовим её вместе.';},
   /* message to the creator */
-  msgEmpty:'Впиши цену, охват и цель, и здесь появится текст.',
+  msgEmpty:'Впиши охват и цель, и здесь появится текст. Цену указывать не обязательно.',
   msg:function(x){
     var L=[];
     L.push((x.nm?x.nm+', привет':'Привет')+'! ✈️');
@@ -450,7 +450,7 @@ en:{
   how:'<b>How to use.</b> 1. Enter the creator’s rate and their average reach. 2. Check the offer card. 3. Tap “Save as image” or “Copy text” and send it to the creator. The fields currently hold an example: creator 99. Replace it with your creator’s numbers.',
   s1:'1. Creator and rate',lblName:'Creator’s name (optional)',phName:'e.g. Alexandra',
   lblFormat:'Format to calculate',
-  lblPrice:function(f,s){return 'Creator’s rate for “'+f+'”, '+s;},
+  lblPrice:function(f,s){return 'Creator’s rate for “'+f+'”, '+s+' (optional)';},
   phPrice:function(){return 'e.g. '+nfmt(350);},
   s2:'2. Creator’s reach',
   lblReels:'Average reach per Reel',phReach:function(){return 'e.g. '+nfmt(37500);},
@@ -472,11 +472,11 @@ en:{
   chipNoPrice:'enter rate',
   partGen:{reels:'Reels',stories:'Stories',post:'posts',custom:'the post'},
   and:' and ',
-  hNoPriceT:'No rate',hNoPrice:'Enter the creator’s rate for the selected format from their rate card.',
+  hNoPriceT:'No rate entered',hNoPrice:'The card will show promo-code income without a comparison to a flat fee.',
   hNoReachT:'No reach',hNoReach:'Enter the creator’s average reach. The calculation can’t be built without it.',
   hMissT:'Missing data',hMiss:function(list){return 'No reach for '+list+'. Ask the creator for their average reach over the last 30 days.';},
   hNoGoalT:'No goal',hNoGoal:'Enter the goal: how many purchases per 1,000 views.',
-  empty1:'Your calculation will appear here',empty2:'Enter the creator’s rate, their reach and the sales goal on the left. The card builds itself.',
+  empty1:'Your calculation will appear here',empty2:'Enter the creator’s reach and the sales goal on the left — the rate is optional. The card builds itself.',
   offer:'Offer',
   eyebrow:function(nm){return (nm?nm+', here’s what':'Here’s what')+' you can earn from one integration';},
   heroSub:'from promo code sales, not counting the gift',
@@ -504,7 +504,7 @@ en:{
   sumPromo:'from promo code sales',sumGift:'gift eSIM',sumTotal:'in total value',
   closeB:'We’ll come up with an idea that works for your audience',
   closeS:function(every,chk){return 'This estimate assumes 1 in '+nfmt(every)+' viewers buys, with an average order of '+chk+'. The result depends on the idea and your audience, which is why we build it together.';},
-  msgEmpty:'Enter the rate, reach and goal, and the text will appear here.',
+  msgEmpty:'Enter the reach and goal, and the text will appear here. The rate is optional.',
   msg:function(x){
     var L=[];
     L.push((x.nm?'Hi '+x.nm:'Hi')+'! ✈️');
@@ -595,7 +595,7 @@ function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&am
 
 /* ---------- number and money formatting follow the language ---------- */
 function parse(v){
-  var s=String(v).replace(/[\s  ]/g,'');
+  var s=String(v).replace(/[\s  ]/g,'');
   if(S.lang==='en')s=s.replace(/,(?=\d{3}(?!\d))/g,'').replace(',','.');
   else s=s.replace(',','.');
   var x=parseFloat(s);return isFinite(x)&&x>0?x:0;
@@ -604,8 +604,8 @@ function nfmt(n){return Math.round(n).toLocaleString(S.lang==='en'?'en-US':'ru-R
 function sym(){var s=String(M().cur||'').trim();return s||'₽';}
 function money(n){
   var s=sym(),v=nfmt(n);
-  if(S.lang==='en')return s.length===1?s+v:s+' '+v;
-  return v+' '+s;
+  if(S.lang==='en')return s.length===1?s+v:s+' '+v;
+  return v+' '+s;
 }
 function dec(x){
   if(!isFinite(x))return '0';
@@ -636,19 +636,18 @@ function reachFor(fmt){
 function compute(){
   var f=getFmt(),r=reachFor(f),pr=price();
   var unit=M().check*S.rate/100;
-  var c={fmt:f,reach:r.total,miss:r.miss,unit:unit,price:pr,ok:r.total>0&&pr>0&&unit>0&&S.p>0};
+  var c={fmt:f,reach:r.total,miss:r.miss,unit:unit,price:pr,ok:r.total>0&&unit>0&&S.p>0};
   if(!c.ok)return c;
   var n=Math.round(c.reach*S.p/1000),rev=n*unit,inc=rev+M().gift;
-  c.sc={n:n,rev:rev,inc:inc,mult:rev/pr,every:n>0?c.reach/n:0};
+  c.sc={n:n,rev:rev,inc:inc,mult:pr>0?rev/pr:null,every:n>0?c.reach/n:0};
   c.longterm=[3,6,12].map(function(k){return {k:k,total:k*rev};});
-  if(S.ifN>0){var m=Math.round(S.ifN);c.mine={n:m,inc:m*unit,mult:m*unit/pr};}
+  if(S.ifN>0){var m=Math.round(S.ifN);c.mine={n:m,inc:m*unit,mult:pr>0?m*unit/pr:null};}
   return c;
 }
 /* ---------- card ---------- */
 function renderCard(c){
   var el=$('#card'),nm=S.name.trim(),B=T('brand');
-  if(!c.ok){
-    el.innerHTML='<div class="empty"><h2>'+T('empty1')+'</h2><p>'+T('empty2')+'</p></div>';
+  if(!c.ok){    el.innerHTML='<div class="empty"><h2>'+T('empty1')+'</h2><p>'+T('empty2')+'</p></div>';
     return;
   }
   var sc=c.sc,gain=sc.rev-c.price;
@@ -657,7 +656,7 @@ function renderCard(c){
   function pct(v){return Math.max(0,Math.min(100,v/smax*100));}
   var mark=pct(c.price),wr=pct(sc.rev);
   if(sc.rev>0&&wr<1.5)wr=1.5;
-  var up=sc.mult>=1.05;
+  var up=sc.mult!=null&&sc.mult>=1.05;
   var h='';
   h+='<div class="pass">';
   h+='<svg class="arc" viewBox="0 0 210 90" fill="none" aria-hidden="true"><path d="M6 80 C 60 -6, 140 -6, 196 34" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 8"/><circle cx="6" cy="80" r="4" fill="#fff"/><path d="M196 34 l-15 -3 l4 6 l-1 8 l5 -5 l7 4 z" fill="#7CF0C7" transform="rotate(8 196 34)"/></svg>';
@@ -665,20 +664,23 @@ function renderCard(c){
   h+='<p class="eyebrow">'+T('eyebrow')(nm?esc(nm):'')+'</p>';
   h+='<div class="hero-num" id="heroNum" data-v="'+Math.round(sc.rev)+'">'+money(sc.rev)+'</div>';
   h+='<p class="hero-sub">'+T('heroSub')+'</p>';
-  h+='<div class="hero-tags">'+(up?'<span class="badge">'+T('badgeUp')(sc.mult)+'</span>':'<span class="badge flat">'+T('badgeFlat')(Math.round(sc.mult*100))+'</span>')+(M().gift>0?'<span class="chip-gift">'+T('giftChip')(money(M().gift))+'</span>':'')+'</div>';
+  h+='<div class="hero-tags">'+(sc.mult!=null?(up?'<span class="badge">'+T('badgeUp')(sc.mult)+'</span>':'<span class="badge flat">'+T('badgeFlat')(Math.round(sc.mult*100))+'</span>'):'')+(M().gift>0?'<span class="chip-gift">'+T('giftChip')(money(M().gift))+'</span>':'')+'</div>';
   h+='<div class="pass-fields"><div class="pf"><small>'+T('pfFormat')+'</small><b>'+esc(c.fmt.id==='custom'?T('fmtCustomShort'):fmtLabel(c.fmt))+'</b></div>';
   h+='<div class="pf"><small>'+T('pfViews')+'</small><b>'+nfmt(c.reach)+'</b></div>';
-  h+='<div class="pf"><small>'+T('pfPrice')+'</small><b>'+money(c.price)+'</b></div></div></div>';
+  h+=(c.price>0?'<div class="pf"><small>'+T('pfPrice')+'</small><b>'+money(c.price)+'</b></div>':'')+'</div></div>';
 
   h+='<div class="cb">';
-  h+='<div><p class="sh">'+T('shVs')+'</p>';
-  h+='<div class="b-row"><div class="b-head"><span class="b-name">'+T('flat')+'</span><span class="b-val">'+money(c.price)+'</span></div>';
-  h+='<div class="b-track"><div class="b-fill"><span class="f-fee" data-w="'+mark.toFixed(2)+'" style="width:'+mark.toFixed(2)+'%"></span></div><i class="b-mark" style="left:'+mark.toFixed(2)+'%"></i></div>';
-  h+='<div class="b-foot"><span>'+T('paidOnce')+'</span></div></div>';
+  h+='<div>';
+  if(c.price>0){
+    h+='<p class="sh">'+T('shVs')+'</p>';
+    h+='<div class="b-row"><div class="b-head"><span class="b-name">'+T('flat')+'</span><span class="b-val">'+money(c.price)+'</span></div>';
+    h+='<div class="b-track"><div class="b-fill"><span class="f-fee" data-w="'+mark.toFixed(2)+'" style="width:'+mark.toFixed(2)+'%"></span></div><i class="b-mark" style="left:'+mark.toFixed(2)+'%"></i></div>';
+    h+='<div class="b-foot"><span>'+T('paidOnce')+'</span></div></div>';
+  }
   h+='<div class="b-row"><div class="b-head"><span class="b-name">'+esc(T('promo')(B))+'</span><span class="b-val">'+money(sc.rev)+'</span></div>';
-  h+='<div class="b-track"><div class="b-fill"><span class="f-rev" data-w="'+wr.toFixed(2)+'" style="width:'+wr.toFixed(2)+'%"></span></div><i class="b-mark" style="left:'+mark.toFixed(2)+'%"></i></div>';
-  h+='<div class="b-foot"><span>'+T('buysFoot')(sc.n,every)+'</span>'+(gain>0?'<span class="pill up">'+T('pillUp')(money(gain))+'</span>':'')+'</div></div>';
-  h+='<div class="legend"><span><i class="l-line"></i>'+T('legPrice')+'</span><span><i style="background:linear-gradient(90deg,var(--card-a),var(--card-b))"></i>'+T('legPromo')+'</span>'+'</div>';
+  h+='<div class="b-track"><div class="b-fill"><span class="f-rev" data-w="'+wr.toFixed(2)+'" style="width:'+wr.toFixed(2)+'%"></span></div>'+(c.price>0?'<i class="b-mark" style="left:'+mark.toFixed(2)+'%"></i>':'')+'</div>';
+  h+='<div class="b-foot"><span>'+T('buysFoot')(sc.n,every)+'</span>'+(c.price>0&&gain>0?'<span class="pill up">'+T('pillUp')(money(gain))+'</span>':'')+'</div></div>';
+  if(c.price>0)h+='<div class="legend"><span><i class="l-line"></i>'+T('legPrice')+'</span><span><i style="background:linear-gradient(90deg,var(--card-a),var(--card-b))"></i>'+T('legPromo')+'</span>'+'</div>';
   if(c.mine)h+='<p class="ifn">'+T('ifn')(c.mine.n,money(c.mine.inc))+'</p>';
   h+='</div>';
 
@@ -728,7 +730,7 @@ function hintHTML(list){
 }
 function renderHints(c){
   var H=[];
-  if(c.price<=0)H.push(['bad',T('hNoPriceT'),T('hNoPrice')]);
+  if(c.price<=0)H.push(['info',T('hNoPriceT'),T('hNoPrice')]);
   if(c.reach<=0)H.push(['bad',T('hNoReachT'),T('hNoReach')]);
   else if(c.miss.length)H.push(['warn',T('hMissT'),T('hMiss')(c.miss.map(function(k){return T('partGen')[k];}).join(T('and')))]);
   if(S.p<=0)H.push(['bad',T('hNoGoalT'),T('hNoGoal')]);
@@ -742,9 +744,9 @@ function buildText(c){
   var L=T('msg')({
     nm:S.name.trim(),brand:T('brand'),custom:c.fmt.id==='custom',label:fmtLabel(c.fmt),
     reach:c.reach,gift:M().gift,rate:S.rate,disc:S.disc,every:nice(sc.every||c.reach),n:sc.n,rev:sc.rev,
-    up:sc.mult>=1.05,mult:sc.mult,price:c.price,inc:sc.inc,mine:c.mine,six:c.longterm[1].total,check:M().check
+    up:sc.mult!=null&&sc.mult>=1.05,mult:sc.mult,price:c.price,inc:sc.inc,mine:c.mine,six:c.longterm[1].total,check:M().check
   });
-  return L.join('\n').replace(/[  ]/g,' ');
+  return L.join('\n').replace(/[  ]/g,' ');
 }
 
 /* ---------- inputs ---------- */
@@ -794,8 +796,7 @@ function buildChips(){
     b.innerHTML='<b></b><span></span>';
     b.addEventListener('click',function(){S.fmt=f.id;syncAll();update();});
     box.appendChild(b);
-  });
-}
+  });}
 function bindFields(){
   FIELDS.forEach(function(f){
     var el=document.getElementById(f.id);
@@ -949,7 +950,7 @@ function saveImage(btn){
         var lg=cl.querySelectorAll('.legend i');
         for(var k=0;k<lg.length;k++){if(/repeating/.test(lg[k].getAttribute('style')||''))lg[k].style.background='#B9D0F7';}
         var tw=doc.createTreeWalker(cl,NodeFilter.SHOW_TEXT),tn;
-        while((tn=tw.nextNode())){tn.nodeValue=tn.nodeValue.replace(/[  ]/g,' ');}
+        while((tn=tw.nextNode())){tn.nodeValue=tn.nodeValue.replace(/[  ]/g,' ');}
         var ps=cl.querySelector('.pass');
         if(ps)ps.style.background='linear-gradient(135deg,#12304D 0%,#0B1F33 70%)';
       }
